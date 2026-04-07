@@ -1,6 +1,7 @@
 import streamlit as st
 import joblib
 from tax_engine import calculate_tax
+from recommendation import recommend
 
 # Load model
 model = joblib.load("anomaly_model.pkl")
@@ -26,7 +27,15 @@ if st.button("Analyze"):
 
     st.subheader("🚨 Anomaly Detection")
 
-    if prediction[0] == 1:
+    if prediction[0] == -1:
         st.error("⚠️ Suspicious Data Detected")
     else:
         st.success("✅ Data Looks Normal")
+
+    # Recommendations
+    st.subheader("💡 Recommendations")
+
+    suggestions = recommend(income, investment, rent)
+
+    for s in suggestions:
+        st.write("👉", s)
